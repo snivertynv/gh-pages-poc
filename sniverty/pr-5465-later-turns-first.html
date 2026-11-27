@@ -171,6 +171,8 @@ svg a text{text-decoration:underline;fill:var(--accent);font:11px ui-monospace,M
 <h2>What you get, and what it costs</h2>
 <p>On the PR's scheduler-only benchmark (one GPU, tiny dummy model, overloaded queue), later turns waited 0.20 s on average instead of 2.32 s, new rollouts waited 2.91 s instead of 1.95 s, and the total time stayed the same (6.7 s → 6.5 s). Under KV-cache pressure, new rollouts were stopped and restarted more often (126 → 145 times), since vLLM stops the largest priority first.</p>
 <div class="hl"><b>So what.</b> The switch only changes who waits; it does not make the engine faster. It helps when steps are slow because a few long rollouts finish last, which only an RL run can show: run one multi-turn Gym recipe with the switch on and off before turning it on in a recipe. The Gym change is not merged yet, and nothing in RL's tests yet checks that Gym accepts the <code>priority_by_turn</code> key: Gym ignores unknown keys, so a rename would quietly put every call back at priority 0.</div>
+<p class="cref">🟠 <a href="https://github.com/NVIDIA-NeMo/RL/pull/5465#discussion_r4721560381">review comment C1 — test_nemo_gym_utils.py:1550</a></p>
+<p class="cref">🔴 <a href="https://github.com/NVIDIA-NeMo/RL/pull/5465#discussion_r4721560404">review comment C2 — nemo_gym.py:3216 (Gym pin)</a></p>
 
 </div>
 </body>
